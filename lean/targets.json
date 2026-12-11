@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-055326-7F38-NoisyVoterIndistinguishabilityOfFiniteAndInfiniteGraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do there exist a finite rooted graph $(G,u)$, an infinite rooted graph $(H,v)$ of bounded degree, and a common noise parameter $\\varepsilon\\in(0,1)$ for which the graphs are indistinguishable from the noisy voter observations at their roots?\n\nFor $t\\geq 1$, write $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ for the observed prefix on $G$ and use $X^H_{1:t}(v)$ for the prefix on $H$. Indistinguishability means that there is no sequence of sets $A_t\\subseteq\\{0,1\\}^t$ that makes both of the following limits hold.\n$$\n\\Pr_G\\!\\left(X^G_{1:t}(u)\\in A_t\\right)\\longrightarrow 1,\n\\qquad\n\\Pr_H\\!\\left(X^H_{1:t}(v)\\notin A_t\\right)\\longrightarrow 1\n\\qquad (t\\to\\infty).\n$$",
+          "title": "Can a finite graph and an infinite graph be indistinguishable under the noisy voter model?",
+          "value": "This question asks whether observing a single vertex can separate every finite connected graph from every infinite connected graph of bounded degree in the discrete-time noisy voter model."
+        },
+        "zh": {
+          "statement": "是否存在有限有根图 $(G,u)$、度数有界的无限有根图 $(H,v)$，以及共同的噪声参数 $\\varepsilon\\in(0,1)$，使得两张图无法通过各自根处的带噪声投票观测区分？\n\n对 $t\\geq 1$，记 $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ 为 $G$ 上的观测前缀，并以 $X^H_{1:t}(v)$ 表示 $H$ 上的观测前缀。不可区分指不存在一列集合 $A_t\\subseteq\\{0,1\\}^t$ 使以下两个极限同时成立。\n$$\n\\Pr_G\\!\\left(X^G_{1:t}(u)\\in A_t\\right)\\longrightarrow 1,\n\\qquad\n\\Pr_H\\!\\left(X^H_{1:t}(v)\\notin A_t\\right)\\longrightarrow 1\n\\qquad (t\\to\\infty).\n$$",
+          "title": "有限图与无限图能否在带噪声投票模型下不可区分？",
+          "value": "这个问题考察在离散时间带噪声投票模型中，单顶点观测能否把任意有限连通图与任意度数有界的无限连通图区分开。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Itai Benjamini",
+          "Hagai Helman Tov",
+          "Maksim Zhukovskii"
+        ],
+        "locator": "The final sentence of subsection Seven point One on page thirty-three of arXiv version two. Section One on page two defines the model and distinguishability.",
+        "path": "README.md",
+        "prior_credit": "Benjamini, Helman Tov and Zhukovskii ask the question in the final sentence of subsection Seven point One. They prove a sufficient criterion for distinguishability in Theorem Two point One and prove examples of finite rooted stars with indistinguishable observations in Theorem Six point One.",
+        "revision": "a723ed62d9ce83e7c11b16f5639a4d05eae7993c",
+        "sha256": "0f2e26de76b7829bc319bd98ff34f177c38d1125e7ee54ce3437d8be74ab7f52"
+      },
+      "state": "preparing",
+      "target_digest": "1e28b84c5ba22fd08d1f8aa37b63bda367a12623bfbec982fecdc6653e006337"
+    }
+  }
 }
