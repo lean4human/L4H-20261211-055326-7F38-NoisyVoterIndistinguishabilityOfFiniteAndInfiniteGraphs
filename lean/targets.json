@@ -24,6 +24,30 @@
           "value": "这个问题考察在离散时间带噪声投票模型中，单顶点观测能否把任意有限连通图与任意度数有界的无限连通图区分开。"
         }
       },
+      "review": {
+        "boundary_cases": "The source excludes the probability endpoints. Uniform choices use nonempty neighborhoods. Allowing a length-zero history in the Lean index family has no effect at infinity.",
+        "correspondence": {
+          "conclusion": "The positive target is the existence of an admissible mixed pair for which no common test on root histories has both correct-decision probabilities tending to one.",
+          "correspondence": "The preimage of the first acceptance region gives the target test. Taking the indicator gives the paper statistic, and the union bound identifies joint success with the two marginal limits.",
+          "definitions": "Section One on page two defines the connected rooted model, independent fair initial bits, synchronous refresh or uniform-neighbor copying, and the success criterion for tests on root observations.",
+          "hypotheses": "Both rooted graphs use a common interior noise value and nonempty finite neighbor sets. A single degree bound applies to every vertex of the infinite graph.",
+          "reviewer": "site-review-X2n4ut8QxHn11ZK3zbBppqG23cHUHFAwEUdqOiMlHRg",
+          "scope": "The final sentence asks for a finite and infinite pair. The conjecture about finite graphs and the question about single-graph repetition variance have distinct original locations and conclusions.",
+          "source_statement": "Page thirty-three of the second arXiv version ends subsection Seven point One by asking for a proof or disproof of the existence of an indistinguishable finite graph and an infinite graph of bounded degree."
+        },
+        "dependencies": "Section One defines the model and the test. The target uses Mathlib to express these data. The criterion based on differing ancestor-meeting probabilities supplies paper background.",
+        "domains": "The graphs are rooted connected simple graphs. The first vertex set is finite and the second is infinite with uniformly bounded degree. Histories are ordered finite Boolean sequences.",
+        "evidence": {
+          "audit_sha256": "cfbc7ddb2d42445a74df167500e13373cca191ff5468e2e4b24c387f9f613ff7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "1c5a12b4aaabf29f173aed1983ccf7b57d126faad2a1201e94bbff7233bb2483"
+        },
+        "nonvacuity": "A rooted edge and a rooted one-way infinite path satisfy the graph conditions. Countable products furnish both sets of input variables at a common interior noise value.",
+        "preparer": "site-publication-a723ed62d9ce83e7c11b16f5639a4d05eae7993c",
+        "reviewer": "site-review-X2n4ut8QxHn11ZK3zbBppqG23cHUHFAwEUdqOiMlHRg",
+        "source_sha256": "0f2e26de76b7829bc319bd98ff34f177c38d1125e7ee54ce3437d8be74ab7f52",
+        "target_digest": "1e28b84c5ba22fd08d1f8aa37b63bda367a12623bfbec982fecdc6653e006337"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "a723ed62d9ce83e7c11b16f5639a4d05eae7993c",
         "sha256": "0f2e26de76b7829bc319bd98ff34f177c38d1125e7ee54ce3437d8be74ab7f52"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1e28b84c5ba22fd08d1f8aa37b63bda367a12623bfbec982fecdc6653e006337"
     }
   }
