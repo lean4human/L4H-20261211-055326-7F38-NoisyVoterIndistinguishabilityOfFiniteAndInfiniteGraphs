@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Do there exist a finite rooted graph $(G,u)$, an infinite rooted graph $(H,v)$ of bounded degree, and a common noise parameter $\\varepsilon\\in(0,1)$ for which the graphs are indistinguishable from the noisy voter observations at their roots?",
+      "id": "rooted-graph-pair",
+      "lean_fragment": "    ∃ (V W : Type) (G : SimpleGraph V) (H : SimpleGraph W)\n      (localFiniteG : G.LocallyFinite) (localFiniteH : H.LocallyFinite),\n      letI : G.LocallyFinite := localFiniteG\n      letI : H.LocallyFinite := localFiniteH\n      Finite V ∧ Infinite W ∧ G.Connected ∧ H.Connected ∧\n      (∃ D : ℕ, ∀ v : W, Fintype.card (H.neighborSet v) ≤ D) ∧\n      ∃ (rootG : V) (rootH : W)\n        (hasNeighborG : ∀ v, ∃ w, G.Adj v w)\n        (hasNeighborH : ∀ v, ∃ w, H.Adj v w)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there exist a finite rooted graph $(G,u)$, an infinite rooted graph $(H,v)$ of bounded degree, and a common noise parameter $\\varepsilon\\in(0,1)$ for which the graphs are indistinguishable from the noisy voter observations at their roots?",
+      "id": "common-interior-noise",
+      "lean_fragment": "  ∃ (ε : unitInterval), 0 < (ε : ℝ) ∧ (ε : ℝ) < 1 ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both graphs are connected, undirected and simple, and every vertex has a nonempty finite neighbor set. Bounded degree on $H$ means that there exists $D\\in\\mathbb{N}$ with $\\deg_H(w)\\leq D$ for every $w\\in V(H)$.",
+      "id": "uniform-degree-bound",
+      "lean_fragment": "      Finite V ∧ Infinite W ∧ G.Connected ∧ H.Connected ∧\n      (∃ D : ℕ, ∀ v : W, Fintype.card (H.neighborSet v) ≤ D) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At time zero the vertices have independent Bernoulli opinions with parameter $1/2$.",
+      "id": "initial-opinions",
+      "lean_fragment": "      iIndepFun input P ∧\n      (∀ i, HasLaw (input i)\n        ((bernoulliMeasure true false ε).prod (fairCoin.prod (neighborLaw i.2))) P) ∧\n      (∀ t ω,\n        let opinion : ℕ → V → Ω → Bool :=\n          Nat.rec (motive := fun _ => V → Ω → Bool)\n            (fun v ω => (input (0, v) ω).2.1)\n            (fun s previous v ω =>\n              let step := input (s + 1, v) ω\n              if step.1 then step.2.1 else previous step.2.2.val ω)\n        X t ω = opinion t root ω)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "At each positive integer time the vertices update simultaneously. Each vertex independently takes a fresh Bernoulli opinion with parameter $1/2$ with probability $\\varepsilon$, or with probability $1-\\varepsilon$ copies the opinion at the preceding time of a uniformly chosen neighbor.",
+      "id": "synchronous-update",
+      "lean_fragment": "    let neighborLaw (v : V) : Measure ↥(G.neighborSet v) := by\n      letI : Nonempty (G.neighborSet v) :=\n        ⟨⟨(hasNeighbor v).choose, (hasNeighbor v).choose_spec⟩⟩\n      let α := G.neighborSet v\n      let p : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n        rw [Finset.sum_const, nsmul_eq_mul]\n        exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n          (ENNReal.natCast_ne_top _))\n      exact p.toMeasure\n    ∃ (input : (i : ℕ × V) → Ω → Coordinate i),\n      IsProbabilityMeasure P ∧\n      (∀ i, Measurable (input i)) ∧\n      iIndepFun input P ∧\n      (∀ i, HasLaw (input i)\n        ((bernoulliMeasure true false ε).prod (fairCoin.prod (neighborLaw i.2))) P) ∧\n      (∀ t ω,\n        let opinion : ℕ → V → Ω → Bool :=\n          Nat.rec (motive := fun _ => V → Ω → Bool)\n            (fun v ω => (input (0, v) ω).2.1)\n            (fun s previous v ω =>\n              let step := input (s + 1, v) ω\n              if step.1 then step.2.1 else previous step.2.2.val ω)\n        X t ω = opinion t root ω)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The refresh decisions, fresh opinions and neighbor choices are mutually independent across vertices and times and independent of the initial opinions.",
+      "id": "independent-inputs",
+      "lean_fragment": "    ∃ (input : (i : ℕ × V) → Ω → Coordinate i),\n      IsProbabilityMeasure P ∧\n      (∀ i, Measurable (input i)) ∧\n      iIndepFun input P ∧\n      (∀ i, HasLaw (input i)\n        ((bernoulliMeasure true false ε).prod (fairCoin.prod (neighborLaw i.2))) P) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t\\geq 1$, write $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ for the observed prefix on $G$ and use $X^H_{1:t}(v)$ for the prefix on $H$.",
+      "id": "observation-prefix",
+      "lean_fragment": "          ¬ ∃ (accept : (t : ℕ) → Set (Fin t → Bool)),\n            Tendsto (fun t : ℕ =>\n              P {ω | (fun i : Fin t => X (i.val + 1) ω) ∈ accept t}) atTop (𝓝 1) ∧\n            Tendsto (fun t : ℕ =>\n              Q {ω | (fun i : Fin t => Y (i.val + 1) ω) ∉ accept t}) atTop (𝓝 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $t\\geq 1$, write $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ for the observed prefix on $G$ and use $X^H_{1:t}(v)$ for the prefix on $H$. Indistinguishability means that there is no sequence of sets $A_t\\subseteq\\{0,1\\}^t$ that makes both of the following limits hold.\n$$\n\\Pr_G\\!\\left(X^G_{1:t}(u)\\in A_t\\right)\\longrightarrow 1,\n\\qquad\n\\Pr_H\\!\\left(X^H_{1:t}(v)\\notin A_t\\right)\\longrightarrow 1\n\\qquad (t\\to\\infty).\n$$",
+      "id": "absence-of-consistent-tests",
+      "lean_fragment": "        ∃ (P : Measure ΩG) (Q : Measure ΩH)\n          (X : ℕ → ΩG → Bool) (Y : ℕ → ΩH → Bool),\n          rootModel V ΩG G hasNeighborG ε P rootG X ∧\n          rootModel W ΩH H hasNeighborH ε Q rootH Y ∧\n          ¬ ∃ (accept : (t : ℕ) → Set (Fin t → Bool)),\n            Tendsto (fun t : ℕ =>\n              P {ω | (fun i : Fin t => X (i.val + 1) ω) ∈ accept t}) atTop (𝓝 1) ∧\n            Tendsto (fun t : ℕ =>\n              Q {ω | (fun i : Fin t => Y (i.val + 1) ω) ∉ accept t}) atTop (𝓝 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-97693a48f0a785438a13426ff5ec59e04e7544b7",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement asks for two rooted graphs of the specified sizes and a common noise level strictly between zero and one, such that every sequence of tests using only the root observations fails to make both correct classification probabilities approach one.",
+      "credit": "Itai Benjamini, Hagai Helman Tov and Maksim Zhukovskii ask this question at the end of subsection Seven point One of the second arXiv version. Their Theorem Two point One gives a sufficient criterion for distinguishing graph pairs. Part one of Theorem Six point One gives examples of indistinguishable finite stars rooted at their centers.",
+      "motivation": "A single vertex supplies a record of opinions in the noisy voter model. The authors ask whether that limited observation can always tell a finite graph from an infinite graph of bounded degree when both have the same noise level.",
+      "statement": "Do there exist a finite rooted graph $(G,u)$, an infinite rooted graph $(H,v)$ of bounded degree, and a common noise parameter $\\varepsilon\\in(0,1)$ for which the graphs are indistinguishable from the noisy voter observations at their roots?\n\nFor $t\\geq 1$, write $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ for the observed prefix on $G$ and use $X^H_{1:t}(v)$ for the prefix on $H$. Indistinguishability means that there is no sequence of sets $A_t\\subseteq\\{0,1\\}^t$ that makes both of the following limits hold.\n$$\n\\Pr_G\\!\\left(X^G_{1:t}(u)\\in A_t\\right)\\longrightarrow 1,\n\\qquad\n\\Pr_H\\!\\left(X^H_{1:t}(v)\\notin A_t\\right)\\longrightarrow 1\n\\qquad (t\\to\\infty).\n$$",
+      "title": "Can a finite graph and an infinite graph be indistinguishable under the noisy voter model?"
+    },
+    "zh": {
+      "contribution": "形式化命题询问是否存在一对满足规模要求的有根图和一个共同且严格介于零与一之间的噪声水平，使任何仅凭根处观测前缀判别的规则序列都无法让两种正确判别的概率同时趋近于一。",
+      "credit": "Itai Benjamini、Hagai Helman Tov 和 Maksim Zhukovskii 在论文预印本第二版第七节第一小节末句提出此问。三位作者在定理二点一给出可区分的充分条件，在定理六点一第一部分给出以中心为根时不可区分的有限星图实例。",
+      "motivation": "带噪声投票模型让观察者看到一个顶点随时间变化的意见。作者考察当两图采用相同噪声水平时，这份局部记录能否始终把有限图与度数有界的无限图区分开。",
+      "statement": "是否存在有限有根图 $(G,u)$、度数有界的无限有根图 $(H,v)$，以及共同的噪声参数 $\\varepsilon\\in(0,1)$，使得两张图无法通过各自根处的带噪声投票观测区分？\n\n对 $t\\geq 1$，记 $X^G_{1:t}(u)=(X^G_1(u),\\ldots,X^G_t(u))$ 为 $G$ 上的观测前缀，并以 $X^H_{1:t}(v)$ 表示 $H$ 上的观测前缀。不可区分指不存在一列集合 $A_t\\subseteq\\{0,1\\}^t$ 使以下两个极限同时成立。\n$$\n\\Pr_G\\!\\left(X^G_{1:t}(u)\\in A_t\\right)\\longrightarrow 1,\n\\qquad\n\\Pr_H\\!\\left(X^H_{1:t}(v)\\notin A_t\\right)\\longrightarrow 1\n\\qquad (t\\to\\infty).\n$$",
+      "title": "有限图与无限图能否在带噪声投票模型下不可区分？"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-055326-7F38-NoisyVoterIndistinguishabilityOfFiniteAndInfiniteGraphs",
+  "review_scope": {
+    "boundary_cases": "The update rule requires a neighbor at each vertex and applies at strictly interior noise levels. The first sample in a positive-length prefix is taken at time one. The empty prefix is present at time zero and has no effect on a limit at infinity.",
+    "correspondence": {
+      "conclusion": "Some such pair and shared noise level admits no sequence of common tests for which the finite graph is accepted and the infinite graph is rejected with probabilities both tending to one.",
+      "correspondence": "The preimage of the first of the paper’s disjoint decision sets under its statistic defines the finite-graph acceptance set. Its complement contains every prefix sent to the second decision set. Conversely a Boolean indicator of a prefix acceptance set extends to a real-valued statistic with decision values zero and one. The joint success limit and the two separate limits are equivalent by containment and the union bound.",
+      "definitions": "The target uses simple graphs and a probability law built from independent vertex and time inputs. A root opinion is a Boolean obtained by fair initialization and synchronous refresh or copy. Prefix tests are subsets of Boolean strings of the specified length.",
+      "hypotheses": "Both graphs are connected with nonempty finite neighbor sets. The first vertex type is finite and all degrees of the second graph share one finite bound. A single noise probability, strictly between zero and one, governs both processes.",
+      "reviewer": "site-review-vZtB5hu2bLBK6gOHy4mpMzujSdHlMVECgudgddgJPUU",
+      "scope": "The target is the discrete-time finite-versus-infinite existence question asked by the three original paper authors. The finite-star examples and the sufficient distinguishability criterion are related published results. The sublinear repetition-variance question has its own source passage and registered declaration.",
+      "source_statement": "The final sentence of subsection Seven point One on page thirty-three of arXiv version two asks for an indistinguishable finite and bounded-degree infinite graph. The rooted discrete-time setting and the common rule governing both observations come from Section One on page two."
+    },
+    "dependencies": "The file uses Mathlib for simple graphs, uniform finite probability masses, Bernoulli and product measures, independent random variables, and convergence of probabilities. The paper’s model and decision rule supply the interpretation. The revised scope resolves the neighborhood notation in both limits.",
+    "domains": "Time ranges over natural numbers, each opinion takes one of two values, and graph vertices lie in separate types for the finite and infinite models. The root processes may be represented on separate measurable probability spaces. Finite prefixes have the full discrete collection of decision sets.",
+    "nonvacuity": "A single edge and the integer path give instances of the structural assumptions at noise one half. Independent product coordinates realize the prescribed model laws on both graphs. Whether a graph pair additionally satisfies indistinguishability is the asserted mathematical question.",
+    "preparer": "site-publication-97693a48f0a785438a13426ff5ec59e04e7544b7",
+    "reviewer": "site-review-vZtB5hu2bLBK6gOHy4mpMzujSdHlMVECgudgddgJPUU",
+    "source_sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16",
+    "target_digest": "a01764e454d6b764486dfadd97a50b744a69f4440d4b8a57e383a4568235f3d8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Itai Benjamini",
+      "Hagai Helman Tov",
+      "Maksim Zhukovskii"
+    ],
+    "locator": "The final sentence of subsection Seven point One on page thirty-three of arXiv version two. Section One on page two defines the model and distinguishability.",
+    "path": "README.md",
+    "prior_credit": "Benjamini, Helman Tov and Zhukovskii ask the question in the final sentence of subsection Seven point One. They prove a sufficient criterion for distinguishability in Theorem Two point One and prove examples of finite rooted stars with indistinguishable observations in Theorem Six point One.",
+    "revision": "97693a48f0a785438a13426ff5ec59e04e7544b7",
+    "sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16"
+  },
+  "source_digest": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16",
+  "sources": {
+    "README.md": {
+      "sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen MeasureTheory ProbabilityTheory Filter\nopen scoped ENNReal Topology\n\ndef wishpool_target_prop : Prop :=\n  let fairCoin : Measure Bool :=\n    bernoulliMeasure true false (⟨1 / 2, by norm_num, by norm_num⟩ : unitInterval)\n  let rootModel (V Ω : Type) [MeasurableSpace Ω] (G : SimpleGraph V)\n      [G.LocallyFinite] (hasNeighbor : ∀ v, ∃ w, G.Adj v w)\n      (ε : unitInterval) (P : Measure Ω) (root : V) (X : ℕ → Ω → Bool) : Prop :=\n    let Coordinate : ℕ × V → Type :=\n      fun i => Bool × Bool × ↥(G.neighborSet i.2)\n    letI neighborSpace : ∀ v : V, MeasurableSpace ↥(G.neighborSet v) :=\n      fun _ => ⊤\n    letI coordinateSpace : ∀ i : ℕ × V, MeasurableSpace (Coordinate i) :=\n      fun i => inferInstanceAs (MeasurableSpace (Bool × Bool × ↥(G.neighborSet i.2)))\n    let neighborLaw (v : V) : Measure ↥(G.neighborSet v) := by\n      letI : Nonempty (G.neighborSet v) :=\n        ⟨⟨(hasNeighbor v).choose, (hasNeighbor v).choose_spec⟩⟩\n      let α := G.neighborSet v\n      let p : PMF α := PMF.ofFintype (fun _ => (Fintype.card α : ℝ≥0∞)⁻¹) (by\n        rw [Finset.sum_const, nsmul_eq_mul]\n        exact ENNReal.mul_inv_cancel (Nat.cast_ne_zero.mpr Fintype.card_ne_zero)\n          (ENNReal.natCast_ne_top _))\n      exact p.toMeasure\n    ∃ (input : (i : ℕ × V) → Ω → Coordinate i),\n      IsProbabilityMeasure P ∧\n      (∀ i, Measurable (input i)) ∧\n      iIndepFun input P ∧\n      (∀ i, HasLaw (input i)\n        ((bernoulliMeasure true false ε).prod (fairCoin.prod (neighborLaw i.2))) P) ∧\n      (∀ t ω,\n        let opinion : ℕ → V → Ω → Bool :=\n          Nat.rec (motive := fun _ => V → Ω → Bool)\n            (fun v ω => (input (0, v) ω).2.1)\n            (fun s previous v ω =>\n              let step := input (s + 1, v) ω\n              if step.1 then step.2.1 else previous step.2.2.val ω)\n        X t ω = opinion t root ω)\n  ∃ (ε : unitInterval), 0 < (ε : ℝ) ∧ (ε : ℝ) < 1 ∧\n    ∃ (V W : Type) (G : SimpleGraph V) (H : SimpleGraph W)\n      (localFiniteG : G.LocallyFinite) (localFiniteH : H.LocallyFinite),\n      letI : G.LocallyFinite := localFiniteG\n      letI : H.LocallyFinite := localFiniteH\n      Finite V ∧ Infinite W ∧ G.Connected ∧ H.Connected ∧\n      (∃ D : ℕ, ∀ v : W, Fintype.card (H.neighborSet v) ≤ D) ∧\n      ∃ (rootG : V) (rootH : W)\n        (hasNeighborG : ∀ v, ∃ w, G.Adj v w)\n        (hasNeighborH : ∀ v, ∃ w, H.Adj v w)\n        (ΩG ΩH : Type) (measurableG : MeasurableSpace ΩG)\n        (measurableH : MeasurableSpace ΩH),\n        letI : MeasurableSpace ΩG := measurableG\n        letI : MeasurableSpace ΩH := measurableH\n        ∃ (P : Measure ΩG) (Q : Measure ΩH)\n          (X : ℕ → ΩG → Bool) (Y : ℕ → ΩH → Bool),\n          rootModel V ΩG G hasNeighborG ε P rootG X ∧\n          rootModel W ΩH H hasNeighborH ε Q rootH Y ∧\n          ¬ ∃ (accept : (t : ℕ) → Set (Fin t → Bool)),\n            Tendsto (fun t : ℕ =>\n              P {ω | (fun i : Fin t => X (i.val + 1) ω) ∈ accept t}) atTop (𝓝 1) ∧\n            Tendsto (fun t : ℕ =>\n              Q {ω | (fun i : Fin t => Y (i.val + 1) ω) ∉ accept t}) atTop (𝓝 1)\n",
+    "state": "preparing",
+    "target_digest": "a01764e454d6b764486dfadd97a50b744a69f4440d4b8a57e383a4568235f3d8"
+  },
+  "target_id": "proposition"
+}
