@@ -24,6 +24,30 @@
           "value": "这个问题考察在离散时间带噪声投票模型中，单顶点观测能否把任意有限连通图与任意度数有界的无限连通图区分开。"
         }
       },
+      "review": {
+        "boundary_cases": "The update rule requires a neighbor at each vertex and applies at strictly interior noise levels. The first sample in a positive-length prefix is taken at time one. The empty prefix is present at time zero and has no effect on a limit at infinity.",
+        "correspondence": {
+          "conclusion": "Some such pair and shared noise level admits no sequence of common tests for which the finite graph is accepted and the infinite graph is rejected with probabilities both tending to one.",
+          "correspondence": "The preimage of the first of the paper’s disjoint decision sets under its statistic defines the finite-graph acceptance set. Its complement contains every prefix sent to the second decision set. Conversely a Boolean indicator of a prefix acceptance set extends to a real-valued statistic with decision values zero and one. The joint success limit and the two separate limits are equivalent by containment and the union bound.",
+          "definitions": "The target uses simple graphs and a probability law built from independent vertex and time inputs. A root opinion is a Boolean obtained by fair initialization and synchronous refresh or copy. Prefix tests are subsets of Boolean strings of the specified length.",
+          "hypotheses": "Both graphs are connected with nonempty finite neighbor sets. The first vertex type is finite and all degrees of the second graph share one finite bound. A single noise probability, strictly between zero and one, governs both processes.",
+          "reviewer": "site-review-vZtB5hu2bLBK6gOHy4mpMzujSdHlMVECgudgddgJPUU",
+          "scope": "The target is the discrete-time finite-versus-infinite existence question asked by the three original paper authors. The finite-star examples and the sufficient distinguishability criterion are related published results. The sublinear repetition-variance question has its own source passage and registered declaration.",
+          "source_statement": "The final sentence of subsection Seven point One on page thirty-three of arXiv version two asks for an indistinguishable finite and bounded-degree infinite graph. The rooted discrete-time setting and the common rule governing both observations come from Section One on page two."
+        },
+        "dependencies": "The file uses Mathlib for simple graphs, uniform finite probability masses, Bernoulli and product measures, independent random variables, and convergence of probabilities. The paper’s model and decision rule supply the interpretation. The revised scope resolves the neighborhood notation in both limits.",
+        "domains": "Time ranges over natural numbers, each opinion takes one of two values, and graph vertices lie in separate types for the finite and infinite models. The root processes may be represented on separate measurable probability spaces. Finite prefixes have the full discrete collection of decision sets.",
+        "evidence": {
+          "audit_sha256": "3f1374806a3d8e83a6795a51924e9ac46d4c2191350e926c33e7f1731ffe2614",
+          "owner_pull_request": 2,
+          "proposal_sha256": "2b740887ed387a0b1a0d186cf1a78fa2fa9b1e9426cc89edd1da963c427b39ed"
+        },
+        "nonvacuity": "A single edge and the integer path give instances of the structural assumptions at noise one half. Independent product coordinates realize the prescribed model laws on both graphs. Whether a graph pair additionally satisfies indistinguishability is the asserted mathematical question.",
+        "preparer": "site-publication-97693a48f0a785438a13426ff5ec59e04e7544b7",
+        "reviewer": "site-review-vZtB5hu2bLBK6gOHy4mpMzujSdHlMVECgudgddgJPUU",
+        "source_sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16",
+        "target_digest": "a01764e454d6b764486dfadd97a50b744a69f4440d4b8a57e383a4568235f3d8"
+      },
       "source": {
         "authors": [
           "Itai Benjamini",
@@ -36,7 +60,7 @@
         "revision": "97693a48f0a785438a13426ff5ec59e04e7544b7",
         "sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "a01764e454d6b764486dfadd97a50b744a69f4440d4b8a57e383a4568235f3d8"
     }
   }

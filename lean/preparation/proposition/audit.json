@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Each root gives an inhabited vertex type. The neighbor condition excludes the isolated singleton, where the uniform copying law would be undefined.",
+      "clause": "rooted-graph-pair",
+      "conclusion": "The two chosen roots supply the one-vertex observation in each graph that the final predicate compares.",
+      "definitions": "SimpleGraph supplies undirected edges without loops or multiple edges. Connectedness and the adjacency witnesses govern the model on each chosen type.",
+      "dependencies": "The graph constructors and adjacency predicates come from Mathlib. The vertex types can encode the connected locally finite graphs used by the source.",
+      "hypotheses": "The first graph has finitely many vertices. The second has infinitely many vertices, with finite neighbor sets and one global degree bound.",
+      "nonvacuity": "A single edge as the finite graph and the two-sided integer path as the infinite graph satisfy the graph and root constraints.",
+      "quantifiers": "The finite and infinite vertex types, their graphs and their observation roots are each chosen existentially.",
+      "scope_and_credit": "The cross-size existence question is the final sentence of subsection Seven point One, with the meaning of a rooted observation given in Section One.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The strict comparisons exclude zero and one, at which one of the two dynamics would never be used.",
+      "clause": "common-interior-noise",
+      "conclusion": "Both processes use the same refresh probability and the corresponding same probability of copying the preceding opinion.",
+      "definitions": "The closed unit interval supplies a Bernoulli probability. Its coercion to the real numbers carries both strict comparison hypotheses.",
+      "dependencies": "The unit interval and the Bernoulli measure come from Mathlib, and the subsequent coordinate laws use this same parameter.",
+      "hypotheses": "The noise probability is strictly greater than zero and strictly less than one, as in the model on page two of the paper.",
+      "nonvacuity": "The fair value of one half lies strictly between the two endpoints and gives a noise parameter for valid models.",
+      "quantifiers": "One noise parameter is chosen existentially before the graph models and supplied to each of the two root model predicates.",
+      "scope_and_credit": "Section One defines the admissible noise range. The surrounding questions in subsection Seven point One use a common noise level for comparing two graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Bound zero is impossible for a graph in which every vertex has a neighbor. The local finite instances make the cardinalities available.",
+      "clause": "uniform-degree-bound",
+      "conclusion": "The chosen infinite graph meets the bounded-degree restriction of the cross-size question throughout its vertex set.",
+      "definitions": "The degree is the cardinality of the finite neighbor subtype in the simple graph. The connected predicates apply to both graph witnesses.",
+      "dependencies": "Mathlib supplies the neighbor sets and the finite cardinality used to express their sizes.",
+      "hypotheses": "The infinite graph is connected and locally finite with a common bound, and the finite graph is connected and locally finite.",
+      "nonvacuity": "For the integer path, two is a valid bound at every vertex, and each vertex has two neighbors.",
+      "quantifiers": "There exists one natural-number bound for the degree of every vertex of the infinite graph.",
+      "scope_and_credit": "The bounded-degree condition is stated in the final sentence of subsection Seven point One. The neighbor assumptions make the uniform choice of Section One meaningful.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Time zero initializes the recursion. Positive-length test prefixes start at time one and still depend on the initial opinions through updates.",
+      "clause": "initial-opinions",
+      "conclusion": "The root time series agrees with the model realization at the specified root, including its fair initial opinion.",
+      "definitions": "The base case of the natural-number recursion selects the fair Boolean component of the time-zero input.",
+      "dependencies": "The initial marginal follows from the fair Bernoulli factor of the product law and the independent family of input functions.",
+      "hypotheses": "The fair Boolean component has Bernoulli probability one half by the product law and the fair coin defined above the root model.",
+      "nonvacuity": "A product of the prescribed coordinate laws realizes the requisite independent fair initial opinions.",
+      "quantifiers": "For every vertex the time-zero coordinate supplies its initial opinion, and independence applies to all distinct vertex-time coordinates.",
+      "scope_and_credit": "The initial-state rule is the paragraph defining the discrete-time model in Section One on page two.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every neighbor subtype is nonempty so that its uniform mass is normalized. The first update reads opinions at the initial time.",
+      "clause": "synchronous-update",
+      "conclusion": "The resulting update gives the same Boolean opinion as the paper’s Bernoulli refresh and uniform copying rule, and its value is read at the root.",
+      "definitions": "The refresh bit selects a new fair bit. Otherwise the chosen neighbor is read from the single preceding configuration shared by all updates.",
+      "dependencies": "The finite probability mass function supplies the uniform law, and natural-number recursion supplies the simultaneous dynamics.",
+      "hypotheses": "The refresh bit has the common noise probability. The probability mass on neighbors is the reciprocal of the finite positive neighbor count.",
+      "nonvacuity": "The product law permits both refresh and copying at an interior noise value. The finite and infinite graph examples each have valid neighbor laws.",
+      "quantifiers": "The recursion defines the entire next vertex configuration at each positive time from the preceding configuration and the inputs of the new time.",
+      "scope_and_credit": "Page two defines this synchronous update. The continuous-time question in subsection Seven point Four has its own graph-model premise.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Unused components at time zero and unused choices in the realized update contribute nothing to the observed process.",
+      "clause": "independent-inputs",
+      "conclusion": "Different vertices and times have independent inputs, and the time-zero fair bits are independent of all positive-time updating inputs.",
+      "definitions": "Each coordinate groups a refresh bit, a fair bit and a neighbor. Its law is a product of their three marginal laws.",
+      "dependencies": "Mathlib independence and product laws support the two levels of independence. Decision probabilities only use the marginal process law of each graph.",
+      "hypotheses": "The input functions are measurable and are independent under a probability measure, with the stated product marginals at all indices.",
+      "nonvacuity": "A product probability space over the coordinates provides these laws, including on a connected infinite graph of bounded degree.",
+      "quantifiers": "A random input is supplied for each natural-number time and each vertex. Independence ranges over all these coordinates within each graph model.",
+      "scope_and_credit": "The paper specifies independent driving choices in Section One. The later comparison of separate correct classification probabilities needs no coupling assumption.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The only prefix at length zero is empty. A change restricted to that length leaves both limits at infinity unchanged.",
+      "clause": "observation-prefix",
+      "conclusion": "The test depends only on the root sample from the first through the indicated positive time, in both the finite and the infinite graph.",
+      "definitions": "A function from the finite index type to Boolean values is the time-ordered opinion string. Adding one to the underlying index starts at time one.",
+      "dependencies": "Finite input alphabets make the root observations and the preimages of prefix decisions measurable for the probability model.",
+      "hypotheses": "Each Boolean at a root comes from that graph’s discrete-time model. The two strings are compared by the same decision rule at each length.",
+      "nonvacuity": "Each finite Boolean prefix domain has a full discrete collection of decision sets and admits tests at every length.",
+      "quantifiers": "For each prefix length the decision set is drawn from all possible strings of that length, with the same set used for both roots.",
+      "scope_and_credit": "Section One defines finite-prefix statistics, and the subsequent repetition statistic uses positive sample times beginning at one.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Under any common realization of the two marginal laws, both separate success probabilities converge to one exactly when the joint success probability does.",
+      "clause": "absence-of-consistent-tests",
+      "conclusion": "Preimages under a statistic convert the paper’s disjoint outcomes to an acceptance rule. An indicator statistic converts every such rule back to the paper’s form.",
+      "definitions": "Membership is the finite-graph success event. Nonmembership is the infinite-graph success event for the very same acceptance set.",
+      "dependencies": "The two probability limits are extended nonnegative real convergence at infinity. The Topology scope activates the neighborhood notation used for the value one.",
+      "hypotheses": "Each probability is evaluated in its own model. Both models use the specified common noise and report the sampled opinion at their root.",
+      "nonvacuity": "The two decision sets recovered from an indicator can be the singleton values zero and one. The problem asks whether every such family fails for some graph pair.",
+      "quantifiers": "For the chosen models the target negates existence of a sequence of acceptance sets with both correct classification probabilities converging to one.",
+      "scope_and_credit": "Section One defines distinguishability. The last sentence of subsection Seven point One asks for its negation on a finite and bounded-degree infinite pair.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "2b740887ed387a0b1a0d186cf1a78fa2fa9b1e9426cc89edd1da963c427b39ed",
+  "repository": "lean4human/L4H-20261211-055326-7F38-NoisyVoterIndistinguishabilityOfFiniteAndInfiniteGraphs",
+  "reviewer_operation": "site-review-vZtB5hu2bLBK6gOHy4mpMzujSdHlMVECgudgddgJPUU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The last sentence of subsection Seven point One is a single existence question about a finite and a bounded-degree infinite graph. Section One supplies connected rooted observations, the interior noise range, the initial law, the synchronous dynamics and the decision limit. The eight clauses cover these conditions, the quantifier order and the negation of a common consistent test. The separate variance, noise-level, cospectral and continuous-time questions have their own source passages.",
+  "source_digest": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16",
+  "target_id": "proposition"
+}
