@@ -1,7 +1,7 @@
 import Mathlib
 
 open MeasureTheory ProbabilityTheory Filter
-open scoped ENNReal
+open scoped ENNReal Topology
 
 def wishpool_target_prop : Prop :=
   let fairCoin : Measure Bool :=
