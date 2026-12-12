@@ -33,11 +33,11 @@
         "locator": "The final sentence of subsection Seven point One on page thirty-three of arXiv version two. Section One on page two defines the model and distinguishability.",
         "path": "README.md",
         "prior_credit": "Benjamini, Helman Tov and Zhukovskii ask the question in the final sentence of subsection Seven point One. They prove a sufficient criterion for distinguishability in Theorem Two point One and prove examples of finite rooted stars with indistinguishable observations in Theorem Six point One.",
-        "revision": "a723ed62d9ce83e7c11b16f5639a4d05eae7993c",
-        "sha256": "0f2e26de76b7829bc319bd98ff34f177c38d1125e7ee54ce3437d8be74ab7f52"
+        "revision": "97693a48f0a785438a13426ff5ec59e04e7544b7",
+        "sha256": "c696ccf5bb12a10f07762ebb9b22a5c9cfb7a706f293be5e8889ba903cfb4e16"
       },
       "state": "preparing",
-      "target_digest": "1e28b84c5ba22fd08d1f8aa37b63bda367a12623bfbec982fecdc6653e006337"
+      "target_digest": "a01764e454d6b764486dfadd97a50b744a69f4440d4b8a57e383a4568235f3d8"
     }
   }
 }
